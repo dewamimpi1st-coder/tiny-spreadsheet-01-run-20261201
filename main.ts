@@ -28,11 +28,11 @@ const S=(x,v)=>x!==null&&v!==null&&!E(x)&&!E(v)&&j(x)===j(v);
 const L=(v,l,t)=>{let f=-1;for(let k=0;k<l.length;k++){const x=l[k];if(!S(x,v))continue;const o=q(x,v);if(t===0){if(!o)return k}else if(t===1?o<=0:o>=0)f=k;else break}return f};
 const W=v=>E(v)?v:Math.trunc(v);
 function w(text){
-const M=new Map(),Y=[];
+const M=new Map,Y=[];
 for(const line of text.split('\n')){if(!line)continue;const[ref,s]=line.split('\t'),[c,r]=at(ref),x={ref,c,r};
-if(s[0]==='='){x.ast=P(s.slice(1),c,r);x.s=V;Y.push(x)}else x.v=s[0]==="'"?s.slice(1):s==='TRUE'?true:s==='FALSE'?false:/^-?\d+(\.\d+)?$/.test(s)?+s:s;
+if(s[0]=='='){x.ast=P(s.slice(1),c,r);x.s=V;Y.push(x)}else x.v=s[0]=="'"?s.slice(1):s=='TRUE'?true:s=='FALSE'?false:/^-?\d+(\.\d+)?$/.test(s)?+s:s;
 M.set(r*32+c,x)}
-const g=(c,r)=>{const x=M.get(r*32+c);if(!x)return null;if(x.u||x.s)return Z(7);if(!x.ast)return x.v;if(x.v===undefined){x.u=1;x.v=e(x.ast)??0;x.u=0}return x.v};
+const g=(c,r)=>{const x=M.get(r*32+c);if(!x)return null;if(x.u||x.s)return Z(7);if(!x.ast)return x.v;if(x.v==null){x.u=1;x.v=e(x.ast)??0;x.u=0}return x.v};
 const r=n=>n[0]==='g'?n[1]:null;
 const Q=q=>{const o=[];for(let r=q.r1;r<=q.r2;r++)for(let c=q.c1;c<=q.c2;c++)o.push(g(c,r));return o};
 const n=a=>{const o=[];for(const y of a){const q=r(y);if(q){for(const v of Q(q)){if(E(v))return v;if(typeof v=='number')o.push(v)}}else{const v=N(e(y));if(E(v))return v;o.push(v)}}return o};
